@@ -8,29 +8,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Abhaya Swara</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=DM+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
 
 /* ═══ DARK THEME ════════════════════════════════════════════════════════ */
 :root {
-  --bg:        #07090f;
-  --surface:   #0e1120;
-  --surface2:  #151929;
-  --border:    rgba(255,255,255,0.08);
-  --l-clr:     #38bdf8;
-  --r-clr:     #f87171;
-  --gold:      #e2c97e;
-  --muted:     #64748b;
-  --text:      #e2e8f0;
-  --text-dim:  #94a3b8;
-  --nav-h:     60px;
-  --safe-bot:  env(safe-area-inset-bottom, 0px);
-  --arc-track: rgba(255,255,255,0.07);
-  --star-op:   0.45;
-  --hero-glow: rgba(226,201,126,0.07);
-}
-
-/* ═══ LIGHT THEME ═══════════════════════════════════════════════════════ */
-body.theme-light {
+  /* ── Always-bright light palette ── */
   --bg:        #f2efe9;
   --surface:   #ffffff;
   --surface2:  #f7f4ef;
@@ -41,11 +23,15 @@ body.theme-light {
   --muted:     #9ca3af;
   --text:      #111827;
   --text-dim:  #4b5563;
+  --nav-h:     60px;
+  --safe-bot:  env(safe-area-inset-bottom, 0px);
   --arc-track: rgba(0,0,0,0.08);
   --star-op:   0;
   --hero-glow: rgba(146,64,14,0.04);
-  background: linear-gradient(150deg,#faf6f0 0%,#edf2f7 100%);
 }
+body { background: linear-gradient(150deg,#faf6f0 0%,#edf2f7 100%); }
+
+/* theme-light body.theme-light class no longer needed — always-bright palette in :root */
 
 /* ═══ BASE ══════════════════════════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; margin: 0; padding: 0; }
@@ -82,7 +68,7 @@ body {
   z-index: 5;
 }
 .sb-brand {
-  font-family: 'Cinzel', serif; font-size: 0.68rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.68rem;
   letter-spacing: 3px; color: var(--gold); text-transform: uppercase;
 }
 /* Date+time block — centre */
@@ -151,7 +137,7 @@ body {
 .nav-item.active .ni-icon  { transform: translateY(-2px); }
 .nav-bar {
   position: absolute; top: 0; height: 2px; background: var(--gold);
-  border-radius: 0 0 3px 3px; width: 33.33%;
+  border-radius: 0 0 3px 3px; width: 33.3333%;
   transition: left 0.3s cubic-bezier(.4,0,.2,1);
 }
 
@@ -172,26 +158,26 @@ body {
   background: radial-gradient(ellipse at 50% 0%, var(--hero-glow) 0%, transparent 60%);
 }
 .hero-lbl {
-  font-family: 'Cinzel', serif; font-size: 0.58rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.58rem;
   letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; opacity: 0.8;
 }
 /* Swara word — large, senior-friendly */
 .swara-word {
-  font-family: 'Cinzel', serif; font-weight: 900;
+  font-family: 'DM Sans', sans-serif; font-weight: 900;
   font-size: 3.8rem; line-height: 1.05; letter-spacing: -1px;
   margin: 4px 0 0;
   transition: color 0.55s, text-shadow 0.55s;
 }
 .swara-word.L {
   color: var(--l-clr);
-  text-shadow: 0 0 32px rgba(56,189,248,0.3), 0 0 64px rgba(56,189,248,0.12);
+  text-shadow: 0 2px 12px rgba(3,105,161,0.2);
 }
 .swara-word.R {
   color: var(--r-clr);
-  text-shadow: 0 0 32px rgba(248,113,113,0.3), 0 0 64px rgba(248,113,113,0.12);
+  text-shadow: 0 2px 12px rgba(185,28,28,0.2);
 }
-body.theme-light .swara-word.L { text-shadow: 0 2px 12px rgba(3,105,161,0.2); }
-body.theme-light .swara-word.R { text-shadow: 0 2px 12px rgba(185,28,28,0.2); }
+
+
 
 .nadi-sub {
   font-size: 0.7rem; font-weight: 600; letter-spacing: 1.8px;
@@ -249,7 +235,7 @@ body.theme-light .swara-word.R { text-shadow: 0 2px 12px rgba(185,28,28,0.2); }
   transition: background 0.55s, border-color 0.55s;
 }
 .guide-lbl {
-  font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 2px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.55rem; letter-spacing: 2px;
   text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 9px;
 }
 .act-grid {
@@ -275,13 +261,13 @@ body.theme-light .swara-word.R { text-shadow: 0 2px 12px rgba(185,28,28,0.2); }
   padding: 4px 0 10px; flex-shrink: 0;
 }
 .sc-head h2 {
-  font-family: 'Cinzel', serif; font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
   color: var(--gold); letter-spacing: 1.5px;
 }
 .sc-head p { font-size: 0.68rem; color: var(--muted); }
 
 /* Compact table-style rows */
-.sc-table { display: flex; flex-direction: column; gap: 0; flex-shrink: 0; }
+.sc-table { display: flex; flex-direction: column; gap: 0; }
 .sc-row {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 12px;
@@ -304,6 +290,9 @@ body.theme-light .swara-word.R { text-shadow: 0 2px 12px rgba(185,28,28,0.2); }
   line-height: 1;
 }
 .sc-row.now .sc-time { color: var(--text); font-weight: 700; }
+.sc-tag { font-size: 0.6rem; font-weight: 800; margin-left: 3px; letter-spacing: 0.3px; }
+.sc-tag.L { color: var(--l-clr); }
+.sc-tag.R { color: var(--r-clr); }
 .sc-now-tag {
   font-size: 0.5rem; font-weight: 800; letter-spacing: 1.5px;
   color: var(--gold); text-transform: uppercase; margin-left: 4px;
@@ -312,10 +301,10 @@ body.theme-light .swara-word.R { text-shadow: 0 2px 12px rgba(185,28,28,0.2); }
   font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px;
   padding: 3px 10px; border-radius: 50px;
 }
-.sc-badge.L { background: rgba(56,189,248,0.12); color: var(--l-clr); }
-.sc-badge.R { background: rgba(248,113,113,0.12); color: var(--r-clr); }
-body.theme-light .sc-badge.L { background: rgba(3,105,161,0.09); }
-body.theme-light .sc-badge.R { background: rgba(185,28,28,0.09); }
+.sc-badge.L { background: rgba(3,105,161,0.09); color: var(--l-clr); }
+.sc-badge.R { background: rgba(185,28,28,0.09); color: var(--r-clr); }
+
+
 
 .sc-spacer { height: 12px; flex-shrink: 0; }
 
@@ -323,7 +312,7 @@ body.theme-light .sc-badge.R { background: rgba(185,28,28,0.09); }
    SETTINGS SCREEN
 ════════════════════════════════════════════════════════════════════════ */
 .cfg-head {
-  font-family: 'Cinzel', serif; font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
   color: var(--gold); letter-spacing: 1.5px;
   padding: 4px 0 14px; flex-shrink: 0;
 }
@@ -343,7 +332,7 @@ body.theme-light .sc-badge.R { background: rgba(185,28,28,0.09); }
   transition: background 0.2s, border-color 0.2s;
 }
 .th-btn.on { background: rgba(226,201,126,0.1); border-color: rgba(226,201,126,0.45); }
-body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rgba(146,64,14,0.3); }
+
 .th-icon  { font-size: 1.2rem; }
 .th-name  { font-size: 0.68rem; font-weight: 700; color: var(--text); }
 .th-sub   { font-size: 0.54rem; color: var(--muted); }
@@ -420,6 +409,97 @@ body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rg
 .cfg-spacer { height: 20px; flex-shrink: 0; }
 
 /* ════════════════════════════════════════════════════════════════════════
+   DATETIME TAP MODAL
+════════════════════════════════════════════════════════════════════════ */
+#dt-modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+  align-items: flex-end; justify-content: center;
+}
+#dt-modal-overlay.open { display: flex; }
+#dt-modal {
+  background: var(--surface); border-radius: 24px 24px 0 0;
+  padding: 20px 20px 32px; width: 100%; max-width: 480px;
+  border-top: 1px solid var(--border);
+  animation: slideUp 0.28s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.dt-modal-title {
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dt-close {
+  background: none; border: none; font-size: 1.1rem; cursor: pointer;
+  color: var(--muted); padding: 0 2px;
+}
+.dt-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.dt-field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.dt-lbl { font-size: 0.54rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.dt-inp {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 12px;
+  font-size: 0.88rem; color: var(--text);
+  font-family: 'DM Sans', sans-serif; -webkit-appearance: none;
+  width: 100%;
+}
+.dt-inp:focus { outline: none; border-color: rgba(226,201,126,0.5); }
+.dt-city-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-bottom: 12px; }
+.dt-city-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 3px; text-align: center;
+  font-size: 0.64rem; font-weight: 600; color: var(--text-dim);
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+}
+.dt-city-btn.on { background: rgba(226,201,126,0.12); border-color: rgba(226,201,126,0.45); color: var(--gold); }
+.dt-apply {
+  width: 100%; padding: 14px; margin-top: 4px;
+  background: linear-gradient(130deg, #e2c97e, #b48c3c);
+  border: none; border-radius: 12px;
+  color: #0d0d0d; font-weight: 800; font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif; cursor: pointer;
+}
+.dt-hint { font-size: 0.58rem; color: var(--muted); text-align: center; margin-top: 8px; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   ABOUT SECTION
+════════════════════════════════════════════════════════════════════════ */
+.about-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px; margin-top: 4px;
+}
+.about-title {
+  font-size: 0.56rem; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.about-body {
+  font-size: 0.78rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 12px;
+}
+.about-link {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 11px; padding: 11px 13px; margin-bottom: 8px;
+  text-decoration: none; color: var(--text);
+  font-size: 0.78rem; font-weight: 600;
+  transition: border-color 0.2s;
+}
+.about-link:active { opacity: 0.7; }
+.about-link .al-icon { font-size: 1.1rem; flex-shrink: 0; }
+.about-link .al-sub { font-size: 0.6rem; color: var(--muted); font-weight: 400; }
+.about-link-udemy { border-color: rgba(226,201,126,0.3); }
+.about-link-sp { border-color: rgba(56,189,248,0.25); }
+.astrogaami-footer {
+  margin-top: 18px; text-align: center;
+  font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); padding: 12px 0 4px;
+  border-top: 1px solid var(--border);
+}
+.astrogaami-sig {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 1px;
+  color: var(--gold); display: block; margin-top: 3px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
    TRANSITIONS on theme-able elements
 ════════════════════════════════════════════════════════════════════════ */
 .hero, .info-tile, .guide, .act-chip, .sc-row, .th-btn, .city-btn,
@@ -437,7 +517,7 @@ body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rg
   <!-- STATUS BAR -->
   <div id="status-bar">
     <span class="sb-brand">Abhaya Swara</span>
-    <div class="sb-datetime">
+    <div class="sb-datetime" onclick="openDtModal()" style="cursor:pointer;-webkit-tap-highlight-color:transparent;">
       <div class="sb-time" id="ui-time">--:-- --</div>
       <div class="sb-date" id="ui-date">--- · ---</div>
     </div>
@@ -566,6 +646,35 @@ body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rg
         <div class="ref-row"><span class="rn">12</span><span class="rl">Sleep, meditate</span><span class="rr">Foreign, backend</span></div>
       </div>
       <div class="cfg-spacer"></div>
+
+      <!-- About / Learn More -->
+      <div class="cfg-grp">
+        <span class="cfg-leg">About &amp; Learn More</span>
+        <div class="about-card">
+          <div class="about-title">✦ Swara Yoga</div>
+          <div class="about-body">Swara Yoga is the ancient Tantric science of breath, revealing how the active nostril (swara) shapes health, timing, and consciousness. Deepen your practice with these resources:</div>
+          <a class="about-link about-link-udemy" href="https://www.udemy.com/course/swara-yoga-/" target="_blank" rel="noopener">
+            <span class="al-icon">🎓</span>
+            <div>
+              <div>Swara Yoga — Full Course</div>
+              <div class="al-sub">Udemy · Learn the complete system</div>
+            </div>
+          </a>
+          <a class="about-link about-link-sp" href="https://sathyaprema.com/" target="_blank" rel="noopener">
+            <span class="al-icon">🌿</span>
+            <div>
+              <div>Sathyaprema.com</div>
+              <div class="al-sub">Reach out · Guidance &amp; teachings</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="astrogaami-footer">
+        crafted with ☽ by
+        <span class="astrogaami-sig">✦ AstroGaami ✦</span>
+      </div>
+
     </div>
 
   </div><!-- /screens -->
@@ -585,6 +694,48 @@ body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rg
   </nav>
 </div>
 
+<!-- ── DATETIME QUICK-SET MODAL ───────────────────────────────────────── -->
+<div id="dt-modal-overlay" onclick="closeDtModal(event)">
+  <div id="dt-modal">
+    <div class="dt-modal-title">
+      <span>✦ Quick Set Date &amp; Location</span>
+      <button class="dt-close" onclick="closeDtModal()">✕</button>
+    </div>
+    <!-- Date row -->
+    <div class="dt-row">
+      <div class="dt-field">
+        <span class="dt-lbl">Target Date</span>
+        <input class="dt-inp" id="dt-date" type="date">
+      </div>
+    </div>
+    <!-- City presets -->
+    <div class="dt-lbl" style="margin-bottom:6px;">City Preset</div>
+    <div class="dt-city-grid" id="dt-city-grid">
+      <button class="dt-city-btn" data-c="Hyderabad" onclick="dtPickCity('Hyderabad')">Hyderabad</button>
+      <button class="dt-city-btn" data-c="Delhi"     onclick="dtPickCity('Delhi')">Delhi</button>
+      <button class="dt-city-btn" data-c="Mumbai"    onclick="dtPickCity('Mumbai')">Mumbai</button>
+      <button class="dt-city-btn" data-c="Bengaluru" onclick="dtPickCity('Bengaluru')">Bengaluru</button>
+      <button class="dt-city-btn" data-c="Chennai"   onclick="dtPickCity('Chennai')">Chennai</button>
+      <button class="dt-city-btn" data-c="Kolkata"   onclick="dtPickCity('Kolkata')">Kolkata</button>
+      <button class="dt-city-btn" data-c="Pune"      onclick="dtPickCity('Pune')">Pune</button>
+      <button class="dt-city-btn" data-c=""           onclick="dtPickCity('')">Custom</button>
+    </div>
+    <!-- Lat/Lng only shown for custom -->
+    <div id="dt-custom-row" class="dt-row" style="display:none;">
+      <div class="dt-field">
+        <span class="dt-lbl">Latitude</span>
+        <input class="dt-inp" id="dt-lat" type="number" step="0.0001" placeholder="17.3850">
+      </div>
+      <div class="dt-field">
+        <span class="dt-lbl">Longitude</span>
+        <input class="dt-inp" id="dt-lng" type="number" step="0.0001" placeholder="78.4867">
+      </div>
+    </div>
+    <button class="dt-apply" onclick="dtApply()">✦ Apply</button>
+    <div class="dt-hint">Tap outside to dismiss · Changes sync to Settings</div>
+  </div>
+</div>
+
 <script>
 'use strict';
 // ─── STARS ────────────────────────────────────────────────────────────────
@@ -593,29 +744,35 @@ body.theme-light .th-btn.on { background: rgba(146,64,14,0.07); border-color: rg
   let S=[];
   function resize(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:100},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.1+0.2,a:Math.random(),s:Math.random()*0.004+0.001}));}
   function draw(){ctx.clearRect(0,0,c.width,c.height);S.forEach(s=>{s.a+=s.s;if(s.a>1)s.a=0;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(226,201,126,${s.a*0.55})`;ctx.fill();});requestAnimationFrame(draw);}
-  resize();draw();addEventListener('resize',resize);
+  resize();draw();
+  // Bug 7 fix: use window.addEventListener so the listener can be identified
+  window.addEventListener('resize', resize, {passive:true});
 })();
 
 // ─── NAV ──────────────────────────────────────────────────────────────────
+let _schedTabOpened = false; // only auto-scroll on first open
+
 function goTab(t, i) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('scr-'+t).classList.add('active');
   document.querySelector(`[data-t="${t}"]`).classList.add('active');
-  document.getElementById('nav-bar').style.left=(i*33.33)+'%';
-  // Scroll screens back to top when switching tabs — fixes "stuck at bottom" glitch
-  document.getElementById('scr-'+t).scrollTop = 0;
-  // If switching to schedule, immediately anchor to NOW row
-  if(t==='sched') scrollToNow();
+  document.getElementById('nav-bar').style.left=(i*33.3333)+'%';
+  if(t !== 'sched') document.getElementById('scr-'+t).scrollTop = 0;
+  if(t === 'sched' && !_schedTabOpened) {
+    _schedTabOpened = true;
+    scrollToNow();
+  }
 }
 
 function scrollToNow() {
-  const nowRow = document.querySelector('.sc-row.now');
-  if(!nowRow) return;
-  const screen = document.getElementById('scr-sched');
-  // Place the NOW row near the top with a small offset
-  const rowOffset = nowRow.offsetTop;
-  screen.scrollTo({ top: Math.max(0, rowOffset - 60), behavior: 'smooth' });
+  // scrollIntoView is more reliable than offsetTop math in WebView/APK.
+  // 'instant' avoids smooth-scroll interfering with user gestures.
+  requestAnimationFrame(() => {
+    const nowRow = document.querySelector('.sc-row.now');
+    if(!nowRow) return;
+    nowRow.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
 }
 
 // ─── DATA ─────────────────────────────────────────────────────────────────
@@ -644,50 +801,73 @@ function julianDay(y,m,d){if(m<=2){y--;m+=12;}const A=Math.floor(y/100),B=2-A+Ma
 function deltaT(year){const y=year+0.5/12;if(y<1986){const t=y-1975;return 45.45+t*(1.067+t*(-0.0929-t*0.000622));}if(y<2005){const t=y-2000;return 63.86+t*(0.3345+t*(-0.060374+t*(0.0017275+t*(0.000651814+t*0.00002373599))));}if(y<2050){const t=y-2000;return 62.92+t*(0.32217+t*0.005589);}return 62.92+(y-2000)*0.32217;}
 function eqT(t,L0r,Mr,oblR,e){const y=Math.pow(Math.tan(oblR/2),2);return 4*(180/Math.PI)*(y*Math.sin(2*L0r)-2*e*Math.sin(Mr)+4*e*y*Math.sin(Mr)*Math.cos(2*L0r)-0.5*y*y*Math.sin(4*L0r)-1.25*e*e*Math.sin(2*Mr));}
 
+const SUN_H0=0;   // JHora convention: centre of the Sun's disc on the horizon, no refraction, no altitude dip. Use -0.833 for the visible limb with refraction.
 function sunRiseSet(date,lat,lng,alt){
   const R=Math.PI/180,D=180/Math.PI;
   const yr=date.getUTCFullYear(),mo=date.getUTCMonth()+1,dy=date.getUTCDate();
-  const jd=julianDay(yr,mo,dy),t=(jd-2451545)/36525;
-  const L0d=((280.46646+t*(36000.76983+t*0.0003032))%360+360)%360;
-  const Md=((357.52911+t*(35999.05029-0.0001537*t))%360+360)%360;
-  const L0r=L0d*R,Mr=Md*R;
-  const e=0.016708634-t*(0.000042037+1.267e-7*t);
-  const C=Math.sin(Mr)*(1.914602-t*(0.004817+0.000014*t))+Math.sin(2*Mr)*(0.019993-0.000101*t)+Math.sin(3*Mr)*0.000289;
-  const sLd=L0d+C-0.00569-0.00478*Math.sin(R*(125.04-1934.136*t));
-  const oblD=23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60+0.00256*Math.cos(R*(125.04-1934.136*t));
-  const oblR=oblD*R;
-  const dec=D*Math.asin(Math.sin(oblR)*Math.sin(sLd*R));
-  const eq=eqT(t,L0r,Mr,oblR,e);
-  const h0=-0.833-(1.76/60)*Math.sqrt(Math.max(0,alt));
-  const cosH=(Math.sin(R*h0)-Math.sin(R*lat)*Math.sin(R*dec))/(Math.cos(R*lat)*Math.cos(R*dec));
-  if(cosH>1||cosH<-1)return{rise:null,set:null};
-  const ha=D*Math.acos(cosH),noon=(720-4*lng-eq)/1440;
+  const jd0=julianDay(yr,mo,dy);
+  const at=f=>{const t=(jd0+f-2451545)/36525;
+    const L0d=((280.46646+t*(36000.76983+t*0.0003032))%360+360)%360,Md=((357.52911+t*(35999.05029-0.0001537*t))%360+360)%360;
+    const L0r=L0d*R,Mr=Md*R,e=0.016708634-t*(0.000042037+1.267e-7*t);
+    const C=Math.sin(Mr)*(1.914602-t*(0.004817+0.000014*t))+Math.sin(2*Mr)*(0.019993-0.000101*t)+Math.sin(3*Mr)*0.000289;
+    const sLd=L0d+C-0.00569-0.00478*Math.sin(R*(125.04-1934.136*t));
+    const oblR=(23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60+0.00256*Math.cos(R*(125.04-1934.136*t)))*R;
+    return {dec:D*Math.asin(Math.sin(oblR)*Math.sin(sLd*R)),eq:eqT(t,L0r,Mr,oblR,e)};};
+  const ev=(rise)=>{let f=0.5-lng/360;                        // first guess: local noon, then solve at the event itself
+    for(let k=0;k<5;k++){const p=at(f),cosH=(Math.sin(R*SUN_H0)-Math.sin(R*lat)*Math.sin(R*p.dec))/(Math.cos(R*lat)*Math.cos(R*p.dec));
+      if(cosH>1||cosH<-1)return null;const ha=D*Math.acos(cosH),noon=(720-4*lng-p.eq)/1440;
+      f=rise?noon-(ha*4)/1440:noon+(ha*4)/1440;}
+    return f;};
+  const fr=ev(true),fs=ev(false);if(fr==null||fs==null)return{rise:null,set:null};
   const P=v=>{const d=new Date(date);d.setUTCHours(0,0,0,0);d.setUTCSeconds(Math.round(v*86400));return d;};
-  return{rise:P(noon-(ha*4)/1440),set:P(noon+(ha*4)/1440)};
+  return{rise:P(fr),set:P(fs)};
 }
 
-function computeTithi(date){
+// Topocentric Moon longitude (parallax up to about 0.9 degree): this is what JHora's tithi uses.
+function topoMoonLon(lonG,p){
+  const r=Math.PI/180,{Mm,Ms,D,Ff,E,T,jd,lat,lng}=p;
+  const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003]];
+  const BT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359]];
+  const arg=t=>(t[0]*D+t[1]*Ms+t[2]*Mm+t[3]*Ff)*r,ef=t=>Math.pow(E,Math.abs(t[1]));
+  let sr=0,sb=0;RT.forEach(t=>{sr+=t[4]*ef(t)*Math.cos(arg(t));});BT.forEach(t=>{sb+=t[4]*ef(t)*Math.sin(arg(t));});
+  const dist=385000.56+sr/1000,beta=(sb/1e6)*r,par=Math.asin(6378.14/dist),eps=(23.439291-0.0130042*T)*r,lam=lonG*r;
+  const al=Math.atan2(Math.sin(lam)*Math.cos(eps)-Math.tan(beta)*Math.sin(eps),Math.cos(lam)),de=Math.asin(Math.sin(beta)*Math.cos(eps)+Math.cos(beta)*Math.sin(eps)*Math.sin(lam));
+  const Tu=(jd-2451545)/36525,gm=280.46061837+360.98564736629*(jd-2451545)+0.000387933*Tu*Tu,H=(gm+lng)*r-al;
+  const ph=lat*r,u=Math.atan(0.99664719*Math.tan(ph)),rs=0.99664719*Math.sin(u),rc=Math.cos(u);
+  const da=Math.atan2(-rc*Math.sin(par)*Math.sin(H),Math.cos(de)-rc*Math.sin(par)*Math.cos(H)),de2=Math.atan2((Math.sin(de)-rs*Math.sin(par))*Math.cos(da),Math.cos(de)-rc*Math.sin(par)*Math.cos(H)),al2=al+da;
+  return Math.atan2(Math.sin(al2)*Math.cos(eps)+Math.tan(de2)*Math.sin(eps),Math.cos(al2))/r;
+}
+
+function computeTithi(date,lat,lng){
   const jd=(date.getTime()/86400000)+2440587.5,yr=date.getUTCFullYear();
   const dT=deltaT(yr),T=(jd+dT/86400-2451545)/36525,r=Math.PI/180;
   const Ls=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360;
   const Ms=((357.52911+T*(35999.05029-0.0001537*T))%360+360)%360;
   const e=0.016708634-T*(0.000042037+1.267e-7*T);
   const Cs=Math.sin(Ms*r)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*Ms*r)*(0.019993-0.000101*T)+Math.sin(3*Ms*r)*0.000289;
-  const sT=((Ls+Cs)%360+360)%360;
+  const nut=-0.00478*Math.sin((125.04-1934.136*T)*r),sT=((Ls+Cs-0.00569+nut)%360+360)%360;
   const Lm=((218.3164477+481267.88123421*T)%360+360)%360;
   const Mm=((134.9633964+477198.8675055*T)%360+360)%360;
   const D=((297.8501921+445267.1114034*T)%360+360)%360;
-  const F=((93.295*T+93.2720950)%360+360)%360; // note: simplified — full version below
+  // Bug 3 fix: removed dead variable F (wrong formula, never used); Ff is the correct full expression
   const Ff=((93.2720950+483202.0175233*T)%360+360)%360;
   const E=1-0.002516*T-7.4e-6*T*T,E2=E*E;
   const mc=6.288774*Math.sin(Mm*r)+1.274018*Math.sin((2*D-Mm)*r)+0.658309*Math.sin(2*D*r)+0.213616*Math.sin(2*Mm*r)-0.185596*E*Math.sin(Ms*r)-0.114336*Math.sin(2*Ff*r)+0.058793*Math.sin((2*D-2*Mm)*r)+0.057066*E*Math.sin((2*D-Ms-Mm)*r)+0.053322*Math.sin((2*D+Mm)*r)+0.045758*E*Math.sin((2*D-Ms)*r)-0.040923*E*Math.sin((Ms-Mm)*r)-0.034720*Math.sin(D*r)-0.030383*E*Math.sin((Ms+Mm)*r)+0.015327*Math.sin((2*D-2*Ff)*r)-0.012528*Math.sin((Mm+2*Ff)*r)+0.010980*Math.sin((Mm-2*Ff)*r)+0.010675*Math.sin((4*D-Mm)*r)+0.010034*Math.sin(3*Mm*r)+0.008548*Math.sin((4*D-2*Mm)*r)-0.007888*E*Math.sin((2*D+Ms-Mm)*r)-0.006766*E*Math.sin((2*D+Ms)*r)-0.005163*Math.sin((D-Mm)*r)+0.004987*E*Math.sin((D+Ms)*r)+0.004036*E*Math.sin((2*D-Ms+Mm)*r)+0.003994*Math.sin((2*D+2*Mm)*r)+0.003861*Math.sin(4*D*r)+0.003665*Math.sin((2*D-3*Mm)*r)-0.002689*E*Math.sin((Ms-2*Mm)*r)-0.002602*Math.sin((2*D-2*Ff+Mm)*r)+0.002390*E*Math.sin((2*D-Ms-2*Mm)*r)-0.002348*Math.sin((D+Mm)*r)+0.002236*E2*Math.sin(2*(D-Ms)*r)-0.002120*E*Math.sin((Ms+2*Mm)*r)-0.002069*E2*Math.sin(2*Ms*r)+0.002048*E2*Math.sin((2*D-2*Ms-Mm)*r)-0.001773*Math.sin((2*D+Mm-2*Ff)*r);
-  const mT=((Lm+mc)%360+360)%360,diff=(mT-sT+360)%360,val=diff/12;
+  const mT=((((typeof lat==='number'&&typeof lng==='number')?topoMoonLon(Lm+mc+nut,{Mm,Ms,D,Ff,E,T,jd,lat,lng}):Lm+mc+nut))%360+360)%360,diff=(mT-sT+360)%360,val=diff/12;
   const pkN=Math.floor(val)%30,pk=pkN<15?'Shukla':'Krishna',num=(pkN%15)+1,pct=Math.round((1-(val%1))*100);
   const nm=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi',pk==='Shukla'?'Purnima':'Amavasya'];
   return{name:`${pk} ${nm[num-1]}`,num,isA:(pk==='Shukla'&&[1,2,3,7,8,9,13,14,15].includes(num))||(pk==='Krishna'&&[4,5,6,10,11,12].includes(num)),pct};
 }
 
 // ─── CORE ─────────────────────────────────────────────────────────────────
+// Bug 2 fix: compute actual tomorrow sunrise instead of blindly +24h (wrong on DST days)
+function tomorrowSunrise(sun, lat, lng, alt) {
+  if (!sun.rise) return null;
+  const tomorrow = new Date(sun.rise.getTime() + 86400000);
+  const ts = sunRiseSet(tomorrow, lat, lng, alt);
+  // If polar night/day fallback, use +24h
+  return (ts && ts.rise) ? ts.rise : new Date(sun.rise.getTime() + 86400000);
+}
 function getStatus(){
   const shift=parseInt(ls('swara_shift')||110);
   const lat=parseFloat(ls('swara_lat')||17.3850);
@@ -695,15 +875,21 @@ function getStatus(){
   const alt=parseFloat(ls('swara_alt')||505);
   const sd=ls('target_date');
   const now=new Date();let ev=now;
-  if(sd){ev=new Date(sd);ev.setHours(now.getHours(),now.getMinutes(),now.getSeconds());}
-  const sun=sunRiseSet(ev,lat,lng,alt);
-  const tsr=computeTithi(sun.rise),tcur=computeTithi(ev);
+  if(sd){const q=sd.split('-').map(Number);ev=new Date(q[0],q[1]-1,q[2],now.getHours(),now.getMinutes(),now.getSeconds());}
+  let dayD=new Date(Date.UTC(ev.getFullYear(),ev.getMonth(),ev.getDate()));   // the local calendar day
+  let sun=sunRiseSet(dayD,lat,lng,alt);
+  if(sun.rise&&ev<sun.rise){dayD=new Date(dayD.getTime()-86400000);sun=sunRiseSet(dayD,lat,lng,alt);}   // before sunrise the previous day's night still runs
+  const tsr=computeTithi(sun.rise,lat,lng),tcur=computeTithi(ev,lat,lng);
   const isA=tsr.isA,ds=isA?'Left':'Right',ns=isA?'Right':'Left';
   let swara='',start=null,end=null;
   let cur=new Date(sun.rise),s=ds;
   while(cur<sun.set){let n=new Date(cur.getTime()+shift*60000);if(n>sun.set)n=sun.set;if(ev>=cur&&ev<n){swara=s;start=cur;end=n;break;}cur=n;s=s==='Left'?'Right':'Left';}
-  if(!swara){cur=new Date(sun.set);s=ns;const nr=new Date(sun.rise.getTime()+86400000);while(cur<nr){let n=new Date(cur.getTime()+shift*60000);if(n>nr)n=nr;if(ev>=cur&&ev<n){swara=s;start=cur;end=n;break;}cur=n;s=s==='Left'?'Right':'Left';}}
-  return{swara,pct:Math.round(Math.max(0,100-((ev-start)/(end-start)*100))),ends:end,rise:sun.rise,set:sun.set,tsr:tsr.name,tcur:`${tcur.name} (${tcur.pct}% left)`,near:(tcur.pct<5||tcur.pct>95),isA,ev,shift};
+  if(!swara){cur=new Date(sun.set);s=ns;const nr=tomorrowSunrise(sun,lat,lng,alt)||new Date(sun.rise.getTime()+86400000);while(cur<nr){let n=new Date(cur.getTime()+shift*60000);if(n>nr)n=nr;if(ev>=cur&&ev<n){swara=s;start=cur;end=n;break;}cur=n;s=s==='Left'?'Right':'Left';}}
+  // Bug 1 fix: guard null start/end (can happen at extreme latitudes or DST edge)
+  if(!start||!end){start=sun.rise||ev;end=sun.set||new Date(ev.getTime()+shift*60000);}
+  const pct=Math.round(Math.max(0,100-((ev-start)/(end-start)*100)));
+  const tomorrowRise=tomorrowSunrise(sun,lat,lng,alt);
+  return{swara:swara||'Left',pct,ends:end,rise:sun.rise,set:sun.set,tomorrowRise,tsr:tsr.name,tcur:`${tcur.name} (${tcur.pct}% left)`,near:(tcur.pct<5||tcur.pct>95),isA,ev,shift};
 }
 
 // ─── UI ───────────────────────────────────────────────────────────────────
@@ -755,10 +941,12 @@ function updateClock(){
 }
 
 function buildSchedule(s){
+  const screen=document.getElementById('scr-sched');
+  const savedScroll=screen.scrollTop; // remember where user scrolled to
   const tbl=document.getElementById('sc-table');
   tbl.innerHTML='';
   document.getElementById('sc-sub').textContent=
-    s.ev.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})+' · '+(s.isA?'Table A':'Table B');
+    s.rise.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})+' · '+(s.isA?'Table A':'Table B');
   const shift=s.shift;
   const add=(st,en,init,icon)=>{
     let cur=new Date(st),sw=init;
@@ -767,13 +955,16 @@ function buildSchedule(s){
       const now=s.ev>=cur&&s.ev<n,L=sw==='Left';
       const row=document.createElement('div');
       row.className='sc-row'+(now?' now':'');
-      row.innerHTML=`<span class="sc-icon">${icon}</span><span class="sc-time">${fmt(cur)} – ${fmt(n)}${now?'<span class="sc-now-tag"> NOW</span>':''}</span><span class="sc-badge ${L?'L':'R'}">${sw}</span>`;
+      row.innerHTML=`<span class="sc-icon">${icon}</span><span class="sc-time">${fmt(cur)} – ${fmt(n)}<sup class="sc-tag ${L?'L':'R'}">${L?'L':'R'}</sup>${now?'<span class="sc-now-tag"> NOW</span>':''}</span><span class="sc-badge ${L?'L':'R'}">${sw}</span>`;
       tbl.appendChild(row);
       cur=n;sw=sw==='Left'?'Right':'Left';
     }
   };
   add(s.rise,s.set,(s.isA?'Left':'Right'),'☀️');
-  add(s.set,new Date(s.rise.getTime()+86400000),(s.isA?'Right':'Left'),'🌙');
+  const nightEnd=s.tomorrowRise||new Date(s.rise.getTime()+86400000);
+  add(s.set,nightEnd,(s.isA?'Right':'Left'),'🌙');
+  // Restore scroll position after rebuild so the minute-tick doesn't jump the user
+  if(_schedTabOpened) screen.scrollTop = savedScroll;
 }
 
 function refresh(){
@@ -783,7 +974,7 @@ function refresh(){
 
 // ─── THEME ENGINE ─────────────────────────────────────────────────────────
 let _riseMs=null,_setMs=null,_lastTheme=null;
-const THEME_HINTS={auto:'🌗 Light during daytime, dark at night — based on your sunrise/sunset',light:'☀️ Always bright day theme',dark:'🌙 Always dark night theme'};
+const THEME_HINTS={auto:'🌗 Always bright — light theme locked',light:'☀️ Always bright day theme',dark:'🌙 Always bright day theme'};
 
 function setTheme(m){
   localStorage.setItem('swara_theme',m);
@@ -794,19 +985,10 @@ function setTheme(m){
 }
 
 function applyTheme(){
-  const m=ls('swara_theme')||'auto';
-  let wantLight=false;
-  if(m==='light') wantLight=true;
-  else if(m==='dark') wantLight=false;
-  else{
-    const now=Date.now();
-    if(_riseMs&&_setMs) wantLight=now>=_riseMs&&now<_setMs;
-    else{const h=new Date().getHours();wantLight=h>=6&&h<19;}
-  }
-  const want=wantLight?'light':'dark';
-  if(want===_lastTheme)return;
-  _lastTheme=want;
-  document.body.classList.toggle('theme-light',wantLight);
+  // Always-bright: lock to light regardless of mode setting.
+  // theme-light class is no longer needed since :root IS the light palette.
+  document.body.classList.remove('theme-light');
+  _lastTheme = 'light';
 }
 
 // ─── SETTINGS ─────────────────────────────────────────────────────────────
@@ -821,9 +1003,12 @@ function pickCity(c){
     localStorage.setItem('swara_source','📍 '+c);
     localStorage.setItem('swara_city',c);
   } else {
-    localStorage.setItem('swara_alt',0);
-    localStorage.setItem('swara_source','📍 Custom');
-    localStorage.setItem('swara_city','');
+    // Bug 4 fix: clear coordinate fields so user knows to enter custom values
+    document.getElementById('c-lat').value = '';
+    document.getElementById('c-lng').value = '';
+    localStorage.setItem('swara_alt', 0);
+    localStorage.setItem('swara_source', '📍 Custom');
+    localStorage.setItem('swara_city', '');
   }
 }
 
@@ -843,11 +1028,92 @@ function useGPS(){
 }
 
 function saveSettings(){
-  localStorage.setItem('swara_shift',document.getElementById('c-shift').value||110);
-  localStorage.setItem('swara_lat',document.getElementById('c-lat').value);
-  localStorage.setItem('swara_lng',document.getElementById('c-lng').value);
-  localStorage.setItem('target_date',document.getElementById('c-date').value);
+  localStorage.setItem('swara_shift', document.getElementById('c-shift').value || 110);
+  const lat = document.getElementById('c-lat').value;
+  const lng = document.getElementById('c-lng').value;
+  localStorage.setItem('swara_lat', lat);
+  localStorage.setItem('swara_lng', lng);
+  localStorage.setItem('target_date', document.getElementById('c-date').value);
+  // Bug 5 fix: if the user manually edited lat/lng without clicking a city button,
+  // clear the city so no stale preset is highlighted on next reload.
+  const storedLat = parseFloat(localStorage.getItem('swara_lat'));
+  const storedCity = localStorage.getItem('swara_city') || '';
+  if (storedCity && CITIES[storedCity]) {
+    const preset = CITIES[storedCity];
+    if (Math.abs(parseFloat(lat) - preset.lat) > 0.001 || Math.abs(parseFloat(lng) - preset.lng) > 0.001) {
+      localStorage.setItem('swara_city', '');
+      localStorage.setItem('swara_source', '📍 Custom');
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === ''));
+    }
+  }
   refresh();
+}
+
+// ─── DATETIME QUICK-SET MODAL ────────────────────────────────────────────
+let _dtSelectedCity = '';
+
+function openDtModal() {
+  const overlay = document.getElementById('dt-modal-overlay');
+  // Pre-fill from current localStorage
+  const d = ls('target_date') || '';
+  document.getElementById('dt-date').value = d;
+  const city = ls('swara_city') || 'Hyderabad';
+  _dtSelectedCity = city;
+  document.querySelectorAll('.dt-city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === city));
+  document.getElementById('dt-custom-row').style.display = (city === '') ? 'flex' : 'none';
+  if (city === '') {
+    document.getElementById('dt-lat').value = ls('swara_lat') || '';
+    document.getElementById('dt-lng').value = ls('swara_lng') || '';
+  }
+  overlay.classList.add('open');
+}
+
+function closeDtModal(e) {
+  if (e && e.target !== document.getElementById('dt-modal-overlay')) return;
+  document.getElementById('dt-modal-overlay').classList.remove('open');
+}
+
+function dtPickCity(c) {
+  _dtSelectedCity = c;
+  document.querySelectorAll('.dt-city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === c));
+  document.getElementById('dt-custom-row').style.display = (c === '') ? 'flex' : 'none';
+  if (c && CITIES[c]) {
+    document.getElementById('dt-lat') && (document.getElementById('dt-lat').value = CITIES[c].lat);
+    document.getElementById('dt-lng') && (document.getElementById('dt-lng').value = CITIES[c].lng);
+  }
+}
+
+function dtApply() {
+  const date = document.getElementById('dt-date').value;
+  const city = _dtSelectedCity;
+  // Save date
+  localStorage.setItem('target_date', date);
+  // Sync settings date field
+  document.getElementById('c-date').value = date;
+  // Save city / location
+  if (city && CITIES[city]) {
+    localStorage.setItem('swara_lat', CITIES[city].lat);
+    localStorage.setItem('swara_lng', CITIES[city].lng);
+    localStorage.setItem('swara_alt', CITIES[city].alt);
+    localStorage.setItem('swara_source', '📍 ' + city);
+    localStorage.setItem('swara_city', city);
+    document.getElementById('c-lat').value = CITIES[city].lat;
+    document.getElementById('c-lng').value = CITIES[city].lng;
+    document.querySelectorAll('.city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === city));
+  } else if (city === '') {
+    const lat = document.getElementById('dt-lat').value;
+    const lng = document.getElementById('dt-lng').value;
+    localStorage.setItem('swara_lat', lat);
+    localStorage.setItem('swara_lng', lng);
+    localStorage.setItem('swara_alt', 0);
+    localStorage.setItem('swara_source', '📍 Custom');
+    localStorage.setItem('swara_city', '');
+    document.getElementById('c-lat').value = lat;
+    document.getElementById('c-lng').value = lng;
+    document.querySelectorAll('.city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === ''));
+  }
+  refresh();
+  document.getElementById('dt-modal-overlay').classList.remove('open');
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────
@@ -868,7 +1134,7 @@ function saveSettings(){
   document.querySelectorAll('.city-btn').forEach(b=>b.classList.toggle('on',b.dataset.c===city));
 
   // Theme buttons
-  const theme=ls('swara_theme')||'auto';
+  const theme=ls('swara_theme')||'light';
   document.querySelectorAll('.th-btn').forEach(b=>b.classList.toggle('on',b.dataset.m===theme));
   document.getElementById('th-hint').textContent=THEME_HINTS[theme]||'';
   applyTheme();
@@ -880,12 +1146,15 @@ function saveSettings(){
   refresh();
   updateClock();
 
-  // Clock every minute (no seconds shown)
-  setInterval(updateClock, 60000);
+  // Bug 6 fix: align clock tick to the next whole minute boundary
+  (function schedClock() {
+    updateClock();
+    const msToNextMin = 60000 - (Date.now() % 60000);
+    setTimeout(schedClock, msToNextMin);
+  })();
   // Data refresh every minute
   setInterval(refresh, 60000);
-  // Theme re-check every minute (auto sunrise/sunset crossover)
-  setInterval(applyTheme, 60000);
+  // Bug 9 fix: applyTheme() already called inside updateUI() → refresh() every minute; no separate interval needed
 })();
 </script>
 </body>
