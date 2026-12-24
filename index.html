@@ -290,6 +290,9 @@ body {
   line-height: 1;
 }
 .sc-row.now .sc-time { color: var(--text); font-weight: 700; }
+.sc-tag { font-size: 0.6rem; font-weight: 800; margin-left: 3px; letter-spacing: 0.3px; }
+.sc-tag.L { color: var(--l-clr); }
+.sc-tag.R { color: var(--r-clr); }
 .sc-now-tag {
   font-size: 0.5rem; font-weight: 800; letter-spacing: 1.5px;
   color: var(--gold); text-transform: uppercase; margin-left: 4px;
@@ -798,36 +801,51 @@ function julianDay(y,m,d){if(m<=2){y--;m+=12;}const A=Math.floor(y/100),B=2-A+Ma
 function deltaT(year){const y=year+0.5/12;if(y<1986){const t=y-1975;return 45.45+t*(1.067+t*(-0.0929-t*0.000622));}if(y<2005){const t=y-2000;return 63.86+t*(0.3345+t*(-0.060374+t*(0.0017275+t*(0.000651814+t*0.00002373599))));}if(y<2050){const t=y-2000;return 62.92+t*(0.32217+t*0.005589);}return 62.92+(y-2000)*0.32217;}
 function eqT(t,L0r,Mr,oblR,e){const y=Math.pow(Math.tan(oblR/2),2);return 4*(180/Math.PI)*(y*Math.sin(2*L0r)-2*e*Math.sin(Mr)+4*e*y*Math.sin(Mr)*Math.cos(2*L0r)-0.5*y*y*Math.sin(4*L0r)-1.25*e*e*Math.sin(2*Mr));}
 
+const SUN_H0=0;   // JHora convention: centre of the Sun's disc on the horizon, no refraction, no altitude dip. Use -0.833 for the visible limb with refraction.
 function sunRiseSet(date,lat,lng,alt){
   const R=Math.PI/180,D=180/Math.PI;
   const yr=date.getUTCFullYear(),mo=date.getUTCMonth()+1,dy=date.getUTCDate();
-  const jd=julianDay(yr,mo,dy),t=(jd-2451545)/36525;
-  const L0d=((280.46646+t*(36000.76983+t*0.0003032))%360+360)%360;
-  const Md=((357.52911+t*(35999.05029-0.0001537*t))%360+360)%360;
-  const L0r=L0d*R,Mr=Md*R;
-  const e=0.016708634-t*(0.000042037+1.267e-7*t);
-  const C=Math.sin(Mr)*(1.914602-t*(0.004817+0.000014*t))+Math.sin(2*Mr)*(0.019993-0.000101*t)+Math.sin(3*Mr)*0.000289;
-  const sLd=L0d+C-0.00569-0.00478*Math.sin(R*(125.04-1934.136*t));
-  const oblD=23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60+0.00256*Math.cos(R*(125.04-1934.136*t));
-  const oblR=oblD*R;
-  const dec=D*Math.asin(Math.sin(oblR)*Math.sin(sLd*R));
-  const eq=eqT(t,L0r,Mr,oblR,e);
-  const h0=-0.833-(1.76/60)*Math.sqrt(Math.max(0,alt));
-  const cosH=(Math.sin(R*h0)-Math.sin(R*lat)*Math.sin(R*dec))/(Math.cos(R*lat)*Math.cos(R*dec));
-  if(cosH>1||cosH<-1)return{rise:null,set:null};
-  const ha=D*Math.acos(cosH),noon=(720-4*lng-eq)/1440;
+  const jd0=julianDay(yr,mo,dy);
+  const at=f=>{const t=(jd0+f-2451545)/36525;
+    const L0d=((280.46646+t*(36000.76983+t*0.0003032))%360+360)%360,Md=((357.52911+t*(35999.05029-0.0001537*t))%360+360)%360;
+    const L0r=L0d*R,Mr=Md*R,e=0.016708634-t*(0.000042037+1.267e-7*t);
+    const C=Math.sin(Mr)*(1.914602-t*(0.004817+0.000014*t))+Math.sin(2*Mr)*(0.019993-0.000101*t)+Math.sin(3*Mr)*0.000289;
+    const sLd=L0d+C-0.00569-0.00478*Math.sin(R*(125.04-1934.136*t));
+    const oblR=(23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60+0.00256*Math.cos(R*(125.04-1934.136*t)))*R;
+    return {dec:D*Math.asin(Math.sin(oblR)*Math.sin(sLd*R)),eq:eqT(t,L0r,Mr,oblR,e)};};
+  const ev=(rise)=>{let f=0.5-lng/360;                        // first guess: local noon, then solve at the event itself
+    for(let k=0;k<5;k++){const p=at(f),cosH=(Math.sin(R*SUN_H0)-Math.sin(R*lat)*Math.sin(R*p.dec))/(Math.cos(R*lat)*Math.cos(R*p.dec));
+      if(cosH>1||cosH<-1)return null;const ha=D*Math.acos(cosH),noon=(720-4*lng-p.eq)/1440;
+      f=rise?noon-(ha*4)/1440:noon+(ha*4)/1440;}
+    return f;};
+  const fr=ev(true),fs=ev(false);if(fr==null||fs==null)return{rise:null,set:null};
   const P=v=>{const d=new Date(date);d.setUTCHours(0,0,0,0);d.setUTCSeconds(Math.round(v*86400));return d;};
-  return{rise:P(noon-(ha*4)/1440),set:P(noon+(ha*4)/1440)};
+  return{rise:P(fr),set:P(fs)};
 }
 
-function computeTithi(date){
+// Topocentric Moon longitude (parallax up to about 0.9 degree): this is what JHora's tithi uses.
+function topoMoonLon(lonG,p){
+  const r=Math.PI/180,{Mm,Ms,D,Ff,E,T,jd,lat,lng}=p;
+  const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003]];
+  const BT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359]];
+  const arg=t=>(t[0]*D+t[1]*Ms+t[2]*Mm+t[3]*Ff)*r,ef=t=>Math.pow(E,Math.abs(t[1]));
+  let sr=0,sb=0;RT.forEach(t=>{sr+=t[4]*ef(t)*Math.cos(arg(t));});BT.forEach(t=>{sb+=t[4]*ef(t)*Math.sin(arg(t));});
+  const dist=385000.56+sr/1000,beta=(sb/1e6)*r,par=Math.asin(6378.14/dist),eps=(23.439291-0.0130042*T)*r,lam=lonG*r;
+  const al=Math.atan2(Math.sin(lam)*Math.cos(eps)-Math.tan(beta)*Math.sin(eps),Math.cos(lam)),de=Math.asin(Math.sin(beta)*Math.cos(eps)+Math.cos(beta)*Math.sin(eps)*Math.sin(lam));
+  const Tu=(jd-2451545)/36525,gm=280.46061837+360.98564736629*(jd-2451545)+0.000387933*Tu*Tu,H=(gm+lng)*r-al;
+  const ph=lat*r,u=Math.atan(0.99664719*Math.tan(ph)),rs=0.99664719*Math.sin(u),rc=Math.cos(u);
+  const da=Math.atan2(-rc*Math.sin(par)*Math.sin(H),Math.cos(de)-rc*Math.sin(par)*Math.cos(H)),de2=Math.atan2((Math.sin(de)-rs*Math.sin(par))*Math.cos(da),Math.cos(de)-rc*Math.sin(par)*Math.cos(H)),al2=al+da;
+  return Math.atan2(Math.sin(al2)*Math.cos(eps)+Math.tan(de2)*Math.sin(eps),Math.cos(al2))/r;
+}
+
+function computeTithi(date,lat,lng){
   const jd=(date.getTime()/86400000)+2440587.5,yr=date.getUTCFullYear();
   const dT=deltaT(yr),T=(jd+dT/86400-2451545)/36525,r=Math.PI/180;
   const Ls=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360;
   const Ms=((357.52911+T*(35999.05029-0.0001537*T))%360+360)%360;
   const e=0.016708634-T*(0.000042037+1.267e-7*T);
   const Cs=Math.sin(Ms*r)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*Ms*r)*(0.019993-0.000101*T)+Math.sin(3*Ms*r)*0.000289;
-  const sT=((Ls+Cs)%360+360)%360;
+  const nut=-0.00478*Math.sin((125.04-1934.136*T)*r),sT=((Ls+Cs-0.00569+nut)%360+360)%360;
   const Lm=((218.3164477+481267.88123421*T)%360+360)%360;
   const Mm=((134.9633964+477198.8675055*T)%360+360)%360;
   const D=((297.8501921+445267.1114034*T)%360+360)%360;
@@ -835,7 +853,7 @@ function computeTithi(date){
   const Ff=((93.2720950+483202.0175233*T)%360+360)%360;
   const E=1-0.002516*T-7.4e-6*T*T,E2=E*E;
   const mc=6.288774*Math.sin(Mm*r)+1.274018*Math.sin((2*D-Mm)*r)+0.658309*Math.sin(2*D*r)+0.213616*Math.sin(2*Mm*r)-0.185596*E*Math.sin(Ms*r)-0.114336*Math.sin(2*Ff*r)+0.058793*Math.sin((2*D-2*Mm)*r)+0.057066*E*Math.sin((2*D-Ms-Mm)*r)+0.053322*Math.sin((2*D+Mm)*r)+0.045758*E*Math.sin((2*D-Ms)*r)-0.040923*E*Math.sin((Ms-Mm)*r)-0.034720*Math.sin(D*r)-0.030383*E*Math.sin((Ms+Mm)*r)+0.015327*Math.sin((2*D-2*Ff)*r)-0.012528*Math.sin((Mm+2*Ff)*r)+0.010980*Math.sin((Mm-2*Ff)*r)+0.010675*Math.sin((4*D-Mm)*r)+0.010034*Math.sin(3*Mm*r)+0.008548*Math.sin((4*D-2*Mm)*r)-0.007888*E*Math.sin((2*D+Ms-Mm)*r)-0.006766*E*Math.sin((2*D+Ms)*r)-0.005163*Math.sin((D-Mm)*r)+0.004987*E*Math.sin((D+Ms)*r)+0.004036*E*Math.sin((2*D-Ms+Mm)*r)+0.003994*Math.sin((2*D+2*Mm)*r)+0.003861*Math.sin(4*D*r)+0.003665*Math.sin((2*D-3*Mm)*r)-0.002689*E*Math.sin((Ms-2*Mm)*r)-0.002602*Math.sin((2*D-2*Ff+Mm)*r)+0.002390*E*Math.sin((2*D-Ms-2*Mm)*r)-0.002348*Math.sin((D+Mm)*r)+0.002236*E2*Math.sin(2*(D-Ms)*r)-0.002120*E*Math.sin((Ms+2*Mm)*r)-0.002069*E2*Math.sin(2*Ms*r)+0.002048*E2*Math.sin((2*D-2*Ms-Mm)*r)-0.001773*Math.sin((2*D+Mm-2*Ff)*r);
-  const mT=((Lm+mc)%360+360)%360,diff=(mT-sT+360)%360,val=diff/12;
+  const mT=((((typeof lat==='number'&&typeof lng==='number')?topoMoonLon(Lm+mc+nut,{Mm,Ms,D,Ff,E,T,jd,lat,lng}):Lm+mc+nut))%360+360)%360,diff=(mT-sT+360)%360,val=diff/12;
   const pkN=Math.floor(val)%30,pk=pkN<15?'Shukla':'Krishna',num=(pkN%15)+1,pct=Math.round((1-(val%1))*100);
   const nm=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi',pk==='Shukla'?'Purnima':'Amavasya'];
   return{name:`${pk} ${nm[num-1]}`,num,isA:(pk==='Shukla'&&[1,2,3,7,8,9,13,14,15].includes(num))||(pk==='Krishna'&&[4,5,6,10,11,12].includes(num)),pct};
@@ -845,7 +863,7 @@ function computeTithi(date){
 // Bug 2 fix: compute actual tomorrow sunrise instead of blindly +24h (wrong on DST days)
 function tomorrowSunrise(sun, lat, lng, alt) {
   if (!sun.rise) return null;
-  const tomorrow = new Date(sun.rise.getTime() + 86400000);
+  const tomorrow = new Date(sun.rise.getTime() + 86400000 + lng*240000); // local day, not UTC day
   const ts = sunRiseSet(tomorrow, lat, lng, alt);
   // If polar night/day fallback, use +24h
   return (ts && ts.rise) ? ts.rise : new Date(sun.rise.getTime() + 86400000);
@@ -857,9 +875,11 @@ function getStatus(){
   const alt=parseFloat(ls('swara_alt')||505);
   const sd=ls('target_date');
   const now=new Date();let ev=now;
-  if(sd){ev=new Date(sd);ev.setHours(now.getHours(),now.getMinutes(),now.getSeconds());}
-  const sun=sunRiseSet(ev,lat,lng,alt);
-  const tsr=computeTithi(sun.rise),tcur=computeTithi(ev);
+  if(sd){const q=sd.split('-').map(Number);ev=new Date(q[0],q[1]-1,q[2],now.getHours(),now.getMinutes(),now.getSeconds());}
+  let dayD=new Date(Date.UTC(ev.getFullYear(),ev.getMonth(),ev.getDate()));   // the local calendar day
+  let sun=sunRiseSet(dayD,lat,lng,alt);
+  if(sun.rise&&ev<sun.rise){dayD=new Date(dayD.getTime()-86400000);sun=sunRiseSet(dayD,lat,lng,alt);}   // before sunrise the previous day's night still runs
+  const tsr=computeTithi(sun.rise,lat,lng),tcur=computeTithi(ev,lat,lng);
   const isA=tsr.isA,ds=isA?'Left':'Right',ns=isA?'Right':'Left';
   let swara='',start=null,end=null;
   let cur=new Date(sun.rise),s=ds;
@@ -869,7 +889,7 @@ function getStatus(){
   if(!start||!end){start=sun.rise||ev;end=sun.set||new Date(ev.getTime()+shift*60000);}
   const pct=Math.round(Math.max(0,100-((ev-start)/(end-start)*100)));
   const tomorrowRise=tomorrowSunrise(sun,lat,lng,alt);
-  return{swara:swara||'Left',pct,ends:end,rise:sun.rise,set:sun.set,tomorrowRise,tsr:tsr.name,tcur:`${tcur.name} (${tcur.pct}% left)`,near:(tcur.pct<5||tcur.pct>95),isA,ev,shift};
+  return{swara:swara||'Left',pct,ends:end,rise:sun.rise,set:sun.set,tomorrowRise,tsr:tsr.name,tcur:`${tcur.name} (${tcur.pct}% left)`,near:(tcur.pct<5||tcur.pct>95||tsr.pct<5||tsr.pct>95),isA,ev,shift};
 }
 
 // ─── UI ───────────────────────────────────────────────────────────────────
@@ -926,7 +946,7 @@ function buildSchedule(s){
   const tbl=document.getElementById('sc-table');
   tbl.innerHTML='';
   document.getElementById('sc-sub').textContent=
-    s.ev.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})+' · '+(s.isA?'Table A':'Table B');
+    s.rise.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})+' · '+(s.isA?'Table A':'Table B');
   const shift=s.shift;
   const add=(st,en,init,icon)=>{
     let cur=new Date(st),sw=init;
@@ -935,7 +955,7 @@ function buildSchedule(s){
       const now=s.ev>=cur&&s.ev<n,L=sw==='Left';
       const row=document.createElement('div');
       row.className='sc-row'+(now?' now':'');
-      row.innerHTML=`<span class="sc-icon">${icon}</span><span class="sc-time">${fmt(cur)} – ${fmt(n)}${now?'<span class="sc-now-tag"> NOW</span>':''}</span><span class="sc-badge ${L?'L':'R'}">${sw}</span>`;
+      row.innerHTML=`<span class="sc-icon">${icon}</span><span class="sc-time">${fmt(cur)} – ${fmt(n)}<sup class="sc-tag ${L?'L':'R'}">${L?'L':'R'}</sup>${now?'<span class="sc-now-tag"> NOW</span>':''}</span><span class="sc-badge ${L?'L':'R'}">${sw}</span>`;
       tbl.appendChild(row);
       cur=n;sw=sw==='Left'?'Right':'Left';
     }
