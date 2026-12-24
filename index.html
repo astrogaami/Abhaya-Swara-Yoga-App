@@ -521,7 +521,7 @@ body {
       <div class="sb-time" id="ui-time">--:-- --</div>
       <div class="sb-date" id="ui-date">--- · ---</div>
     </div>
-    <span class="sb-pill" id="ui-pill">📍 --</span>
+    <span class="sb-pill" id="ui-pill" role="button" title="Tap to update my location" onclick="fetchLocation(false)" style="cursor:pointer">📍 --</span>
   </div>
 
   <!-- SCREENS -->
@@ -541,6 +541,7 @@ body {
         </div>
 
         <div class="ends-row">Ends at <b id="ui-ends">--:--</b></div>
+        <div class="bnd-pill" id="ui-loc" role="button" onclick="fetchLocation(false)" style="display:none;cursor:pointer"></div>
         <div class="bnd-pill" id="ui-bnd">⚠ Tithi Transition · Verify with JHora</div>
       </div>
 
@@ -775,6 +776,10 @@ function scrollToNow() {
   });
 }
 
+// Some wrapped apps and sandboxed embeds block storage; fall back to memory so the app still opens
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t');}catch(e){const m={};
+  Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}}});}
+
 // ─── DATA ─────────────────────────────────────────────────────────────────
 const CITIES = {
   Hyderabad:{lat:17.3850,lng:78.4867,alt:505},
@@ -995,6 +1000,7 @@ function applyTheme(){
 function ls(k){return localStorage.getItem(k);}
 
 function pickCity(c){
+  localStorage.setItem('swara_located','1');locNote('');
   document.querySelectorAll('.city-btn').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
   if(c&&CITIES[c]){
     document.getElementById('c-lat').value=CITIES[c].lat;
@@ -1012,20 +1018,31 @@ function pickCity(c){
   }
 }
 
-function useGPS(){
-  if(!navigator.geolocation){alert('GPS not available on this device.');return;}
+// ─── LOCATION ─────────────────────────────────────────────────────────────
+// Asked on first open, then remembered. A place the user chose by hand is never overwritten.
+function needsLocation(){return !ls('swara_located')&&ls('swara_source')==='📍 Hyderabad';}
+function locNote(t){const n=document.getElementById('ui-loc');n.textContent=t;n.style.display=t?'block':'none';}
+function fetchLocation(auto){
+  const fail=()=>{if(auto){if(needsLocation())locNote('📍 Showing Hyderabad · Tap to use my location');}
+    else alert('Location not available. Allow location access, or enter coordinates in Settings.');};
+  if(!navigator.geolocation){fail();return;}
+  if(auto)locNote('📍 Finding your location…');
   navigator.geolocation.getCurrentPosition(p=>{
+    if(auto&&!needsLocation()){locNote('');return;}   // user picked a place while we were waiting
     const lat=p.coords.latitude.toFixed(4),lng=p.coords.longitude.toFixed(4);
-    const alt=p.coords.altitude?Math.round(p.coords.altitude):0;
     document.getElementById('c-lat').value=lat;
     document.getElementById('c-lng').value=lng;
     document.querySelectorAll('.city-btn').forEach(b=>b.classList.toggle('on',b.dataset.c===''));
-    localStorage.setItem('swara_alt',alt);
-    localStorage.setItem('swara_source',`📍 GPS`);
+    localStorage.setItem('swara_lat',lat);
+    localStorage.setItem('swara_lng',lng);
+    localStorage.setItem('swara_alt',p.coords.altitude?Math.round(p.coords.altitude):0);
+    localStorage.setItem('swara_source','📍 My location');
     localStorage.setItem('swara_city','');
-    saveSettings();
-  },()=>alert('GPS access denied. Please enter coordinates manually.'));
+    localStorage.setItem('swara_located','1');
+    locNote('');refresh();
+  },fail,{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 }
+function useGPS(){fetchLocation(false);}
 
 function saveSettings(){
   localStorage.setItem('swara_shift', document.getElementById('c-shift').value || 110);
@@ -1074,6 +1091,7 @@ function closeDtModal(e) {
 }
 
 function dtPickCity(c) {
+  localStorage.setItem('swara_located','1');locNote('');
   _dtSelectedCity = c;
   document.querySelectorAll('.dt-city-btn').forEach(b => b.classList.toggle('on', b.dataset.c === c));
   document.getElementById('dt-custom-row').style.display = (c === '') ? 'flex' : 'none';
@@ -1145,6 +1163,7 @@ function dtApply() {
   // First render
   refresh();
   updateClock();
+  if(needsLocation())fetchLocation(true);
 
   // Bug 6 fix: align clock tick to the next whole minute boundary
   (function schedClock() {
